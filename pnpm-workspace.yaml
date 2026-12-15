@@ -29,3 +29,7 @@ overrides:
   # node-gyp 12 and 13 still ask for tar 7, which has open advisories. No native module is built
   # here, so node-gyp does not run; its header download needs a node-gyp release for tar 8.
   "node-gyp>tar": ">=8.0.2 <9"
+  # svgo 4.1.0 (via astro) and its css-select 6.0.0 still ask for css-what 7, which has open
+  # advisories. css-what 8 only drops CommonJS; svgo is ESM and calls parse() and isTraversal().
+  "svgo@4.1.0>css-what": 8.1.0
+  "css-select@6.0.0>css-what": 8.1.0
