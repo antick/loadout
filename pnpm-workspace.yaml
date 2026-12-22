@@ -39,3 +39,7 @@ overrides:
   semver@5: 5.7.3
   semver@6: 6.3.2
   semver@7: 7.8.6
+  # GHSA-rwwr-mcmf-whxp (recursion in the binary plist parser): app-builder-lib 26 and 27 pin plist
+  # 3.1.0 and @electron/osx-sign and @electron/universal ask for ^3. plist 5 keeps parse() and build()
+  # and is ESM only, which Node 22.12 and later load through require().
+  "plist@<5.0.1": 5.2.2
