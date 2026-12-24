@@ -48,6 +48,10 @@ The workspace install also stalled with 12.14.0, while the existing 12.4.2 compl
 the same upgraded dependency install in 38 seconds. Keep the proven 12.4.2 pin in
 package.json and mise.toml rather than including an unverified toolchain upgrade.
 
+Later, pnpm 12.4.2 itself was flagged by GHSA-jg5c-8mvg-5wph (fixed in 12.10.0), so the pin
+moved to 12.30.1. A clean frozen install from an empty store completed in about ten seconds
+with it, without the stall seen on 12.13.0 and 12.14.0.
+
 ## Compatibility
 
 - React and React DOM move together; the router plugin's required router version is satisfied.
