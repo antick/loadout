@@ -25,10 +25,16 @@ overrides:
   # still brings @electron/asar 3 and rimraf 2 with glob 7.
   electron-builder-squirrel-windows: "-"
   cross-spawn: ">=7.1.0 <8"
-  "app-builder-lib>tar": ">=8.0.2 <9"
-  # node-gyp 12 and 13 still ask for tar 7, which has open advisories. No native module is built
-  # here, so node-gyp does not run; its header download needs a node-gyp release for tar 8.
-  "node-gyp>tar": ">=8.0.2 <9"
+  # app-builder-lib 26 (the newest stable line) still asks for tar ^7.5.7. It only calls the
+  # promise forms extract({ file, cwd, strip }) and create({ file, portable, cwd, prefix }), which
+  # tar 8 keeps. 8.2.3 is the first release with fixes for every published tar 8 advisory, up to
+  # GHSA-q375-c72j-q2hj (8.2.1), GHSA-h4px-73qx-fmc4 (8.2.2) and GHSA-9524-3r95-jqrp (8.2.3).
+  "app-builder-lib>tar": ">=8.2.3 <9"
+  # @electron/rebuild 4.2.1 (the latest) asks for node-gyp ^12.2.0, whose releases ask for tar 7.
+  # node-gyp 13.2 asks for tar 8 but is out of that range. No native module is built here, so
+  # node-gyp does not run; its header download pipes into tar.extract() as a stream, which tar 8
+  # removed, so it needs a node-gyp release in @electron/rebuild's range that uses tar 8.
+  "node-gyp>tar": ">=8.2.3 <9"
   # svgo 4.1.0 (via astro) still asks for css-what ^7 and css-select ^6. css-what 7 has open
   # advisories; css-what 8 only drops CommonJS, and svgo is ESM and calls parse() and isTraversal().
   # css-select 6 pins domutils 3, which has GHSA-qx47-vpjg-465w, GHSA-42h4-gpjh-8xhf,
