@@ -22,6 +22,11 @@ overrides:
   # These are the versions electron-builder 27 moves to; app-builder-lib loads both with import().
   "app-builder-lib@26.18.1>@electron/asar": 4.3.4
   "app-builder-lib@26.18.1>@electron/universal": 3.0.6
+  # @electron/asar 4.3.4 (the latest) asks for glob ^14.0.2, but GHSA-ph72-6qx5-m2gq (15.0.5) and
+  # GHSA-w4g8-mp59-hhc3 (15.0.14) are only fixed in glob 15, which also has the fix for
+  # GHSA-c2rc-mfgr-7g6v. asar only calls the promise form glob(pattern, options), which glob 15
+  # keeps. Remove this once @electron/asar asks for a fixed glob.
+  "@electron/asar@4.3.4>glob": ">=15.0.14 <16"
   # Only the Squirrel.Windows target uses it (Windows builds use NSIS), and its electron-winstaller
   # still brings @electron/asar 3 and rimraf 2 with glob 7.
   electron-builder-squirrel-windows: "-"
